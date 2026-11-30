@@ -5,8 +5,8 @@ namespace CreditService.ValueObjects.Validators;
 
 public class InterestRateValidator : IValidator<decimal>
 {
-    private const decimal MinRate = 0.1m;
-    private const decimal MaxRate = 100m;
+    public const decimal MinRate = 0.1m;
+    public const decimal MaxRate = 100m;
 
     public void Validate(decimal value)
     {

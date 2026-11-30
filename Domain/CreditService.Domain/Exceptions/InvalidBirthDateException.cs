@@ -1,3 +1,5 @@
+using CreditService.Domain.Entities;
+
 namespace CreditService.Domain.Exceptions;
 
 public class InvalidBirthDateException(Client client, DateTime birthDate)

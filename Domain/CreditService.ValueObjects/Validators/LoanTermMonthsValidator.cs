@@ -5,8 +5,8 @@ namespace CreditService.ValueObjects.Validators;
 
 public class LoanTermMonthsValidator : IValidator<int>
 {
-    private const int MinTerm = 1;
-    private const int MaxTerm = 360;
+    public const int MinTerm = 1;
+    public const int MaxTerm = 360;
 
     public void Validate(int value)
     {

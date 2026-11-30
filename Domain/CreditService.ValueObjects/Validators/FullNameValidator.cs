@@ -5,8 +5,8 @@ namespace CreditService.ValueObjects.Validators;
 
 public class FullNameValidator : IValidator<string>
 {
-    private const int MinLength = 2;
-    private const int MaxLength = 150;
+    public const int MinLength = 2;
+    public const int MaxLength = 150;
 
     public void Validate(string value)
     {
