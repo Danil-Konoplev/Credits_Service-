@@ -1,0 +1,76 @@
+@host = http://localhost:5227
+
+### 1. Создать банк
+POST {{host}}/api/v1/Banks
+Content-Type: application/json
+
+{ "name": "Сбербанк" }
+
+### Подставь id из ответа
+@bankId = 00000000-0000-0000-0000-000000000000
+
+### 2. Открыть кредитную линию
+POST {{host}}/api/v1/CreditLines
+Content-Type: application/json
+
+{
+  "bankId": "{{bankId}}",
+  "name": "Потребительский кредит",
+  "minAmount": 50000,
+  "maxAmount": 1000000,
+  "minInterestRate": 10,
+  "maxInterestRate": 25,
+  "minTermMonths": 6,
+  "maxTermMonths": 60
+}
+
+@creditLineId = 00000000-0000-0000-0000-000000000000
+
+### 3. Зарегистрировать клиента
+POST {{host}}/api/v1/Clients
+Content-Type: application/json
+
+{
+  "fullName": "Иванов Иван Иванович",
+  "passportNumber": "1234 567890",
+  "birthDate": "1990-05-15"
+}
+
+@clientId = 00000000-0000-0000-0000-000000000000
+
+### 4. Подать заявку на кредит
+POST {{host}}/api/v1/Loans
+Content-Type: application/json
+
+{
+  "clientId": "{{clientId}}",
+  "creditLineId": "{{creditLineId}}",
+  "amount": 500000,
+  "termMonths": 36
+}
+
+@loanId = 00000000-0000-0000-0000-000000000000
+
+### 5. Банк одобряет заявку (сумма/ставка/срок можно не указывать)
+POST {{host}}/api/v1/Loans/approve
+Content-Type: application/json
+
+{
+  "loanId": "{{loanId}}",
+  "paymentDayOfMonth": 10,
+  "approvedAmount": 400000,
+  "approvedRate": 15,
+  "approvedTermMonths": 24
+}
+
+### 6. Выдать кредит (Approved -> Active)
+POST {{host}}/api/v1/Loans/activate
+Content-Type: application/json
+
+{ "loanId": "{{loanId}}" }
+
+### Кредиты по статусу
+GET {{host}}/api/v1/Loans/by-status/Active
+
+### Проверка здоровья сервиса и БД
+GET {{host}}/health
