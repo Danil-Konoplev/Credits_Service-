@@ -1,4 +1,4 @@
-namespace CreditService.Domain;
+namespace CreditService.Domain.Entities;
 
 public enum LoanStatus
 {

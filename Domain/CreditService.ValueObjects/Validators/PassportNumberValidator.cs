@@ -6,7 +6,8 @@ namespace CreditService.ValueObjects.Validators;
 
 public class PassportNumberValidator : IValidator<string>
 {
-    private static readonly Regex PassportRegex = new(@"^\d{4} \d{6}$", RegexOptions.Compiled);
+    public const string PATTERN = @"^\d{4} \d{6}$";
+    private static readonly Regex PassportRegex = new(PATTERN, RegexOptions.Compiled);
 
     public void Validate(string value)
     {

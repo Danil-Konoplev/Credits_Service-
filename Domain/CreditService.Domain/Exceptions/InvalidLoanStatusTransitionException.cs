@@ -1,3 +1,5 @@
+using CreditService.Domain.Entities;
+
 namespace CreditService.Domain.Exceptions;
 
 public class InvalidLoanStatusTransitionException(Loan loan, LoanStatus currentStatus, LoanStatus targetStatus)

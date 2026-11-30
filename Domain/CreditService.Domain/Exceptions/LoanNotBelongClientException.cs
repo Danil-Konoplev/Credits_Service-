@@ -1,3 +1,5 @@
+using CreditService.Domain.Entities;
+
 namespace CreditService.Domain.Exceptions;
 
 public class LoanNotBelongClientException(Loan loan, Client client)

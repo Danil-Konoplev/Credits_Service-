@@ -5,8 +5,8 @@ namespace CreditService.ValueObjects.Validators;
 
 public class LoanAmountValidator : IValidator<decimal>
 {
-    private const decimal MinAmount = 10_000m;
-    private const decimal MaxAmount = 10_000_000m;
+    public const decimal MinAmount = 10_000m;
+    public const decimal MaxAmount = 10_000_000m;
 
     public void Validate(decimal value)
     {
